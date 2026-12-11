@@ -12,6 +12,11 @@ type ChapterBuffer = { chapter: number; verseCount: number; verses: BibleVerse[]
 const HIGHLIGHT_KEY = "sb-bible-highlights-v1";
 const TIP_KEY = "sb-audio-reading-tip-dismissed-v1";
 const WORKER_COUNT = 18;
+const KJV_DATA_ROOT = "https://raw.githubusercontent.com/shepherdbible/bibles/main/texts/kjv";
+
+function getBibleDataRoot(versionCode: string): string {
+  return versionCode === "kjv" ? KJV_DATA_ROOT : `/bible/${versionCode}`;
+}
 
 export class AudioReadingPage {
   public container: HTMLElement;
@@ -92,7 +97,7 @@ export class AudioReadingPage {
     this.container.querySelector<HTMLElement>("[data-reading-finish]")!.hidden = true;
 
     try {
-      const root = `/bible/${this.versionCode}`;
+      const root = getBibleDataRoot(this.versionCode);
       const manifestResponse = await fetch(`${root}/index.json`, { signal: controller.signal });
       if (!manifestResponse.ok) throw new Error(`Bible index returned ${manifestResponse.status}`);
       this.manifest = await manifestResponse.json() as BibleManifest;

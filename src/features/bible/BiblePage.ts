@@ -10,6 +10,11 @@ type SavedHighlight = { id: string; osis: string; bookName: string; chapter: num
 
 const HIGHLIGHT_KEY = "sb-bible-highlights-v1";
 const LAST_READ_KEY = "sb-bible-last-read-v1";
+const KJV_DATA_ROOT = "https://raw.githubusercontent.com/shepherdbible/bibles/main/texts/kjv";
+
+function getBibleDataRoot(versionCode: string): string {
+  return versionCode === "kjv" ? KJV_DATA_ROOT : `/bible/${versionCode}`;
+}
 
 export class BiblePage {
   public container: HTMLElement;
@@ -105,7 +110,8 @@ export class BiblePage {
   private async loadManifest(): Promise<void> {
     this.setStatus("Loading Bible text…", "loading");
     try {
-      const response = await fetch(`/bible/${this.versionCode}/index.json`);
+      const root = getBibleDataRoot(this.versionCode);
+      const response = await fetch(`${root}/index.json`);
       if (!response.ok) throw new Error(`Manifest request failed (${response.status})`);
       const manifest = await response.json() as BibleManifest;
       if (!Array.isArray(manifest.books) || manifest.books.length !== 66) throw new Error("The Bible book index is incomplete.");
@@ -119,7 +125,7 @@ export class BiblePage {
       const footnote = this.container.querySelector<HTMLElement>(".bible-reader__footnote");
       if (footnote) footnote.textContent = `Scripture text: ${manifest.name}.`;
       try {
-        const headingsResponse = await fetch(`/bible/${this.versionCode}/headings.json`);
+        const headingsResponse = await fetch(`${root}/headings.json`);
         if (headingsResponse.ok) this.headings = await headingsResponse.json() as BibleHeading[];
       } catch (error) {
         console.warn("Bible: section headings could not be loaded.", error);
@@ -208,7 +214,7 @@ export class BiblePage {
     try {
       const verses = await Promise.all(Array.from({ length: verseCount }, async (_, index) => {
         const verse = index + 1;
-        const response = await fetch(`/bible/${this.versionCode}/${encodeURIComponent(book.osis)}/${chapter}/${verse}.json`);
+        const response = await fetch(`${getBibleDataRoot(this.versionCode)}/${encodeURIComponent(book.osis)}/${chapter}/${verse}.json`);
         if (!response.ok) throw new Error(`${book.osis} ${chapter}:${verse} returned ${response.status}`);
         return await response.json() as BibleVerse;
       }));

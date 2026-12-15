@@ -36,13 +36,13 @@ export const HomePage: Page = {
           <a href="/store" class="btn btn-secondary">
             Visit Store
           </a>
-          <a href="/bible/kjv" data-route class="btn btn-secondary">
+          <a href="/bible/kjv" data-route class="btn btn-secondary web-tool-hidden">
             Read the Bible
           </a>
         </div>
 
         <!-- App Preview Device Mockup -->
-        <div class="hero-visual">
+        <div class="hero-visual web-tool-hidden">
           <a href="/bible/kjv?defaultBook=Ps&amp;defaultChapter=23" data-route class="home-bible-preview" aria-label="Resume your last place in the Bible reader, starting at Psalm 23 if you have not read before">
           <div class="mockup-container">
             <div class="mockup-topbar">
@@ -82,9 +82,7 @@ export const HomePage: Page = {
     </section>
 
     <!-- Platform Availability Showcase -->
-    <section class="section platforms-section">
-        ${renderPlatformShowcase()}
-    </section>
+    ${renderPlatformShowcase()}
 
     <!-- App Features Grid -->
     <section class="section features">

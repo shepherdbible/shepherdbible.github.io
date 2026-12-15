@@ -116,3 +116,8 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Temporarily hide the web reader and verse editor entry points. */
+.web-tool-hidden {
+  display: none !important;
+}

@@ -2,23 +2,7 @@
 import type { Page } from "../../types";
 import "./SupportPage.css";
 
-declare global {
-  interface Window {
-    paypal?: {
-      HostedButtons: (options: {
-        hostedButtonId: string;
-      }) => {
-        render: (selector: string) => Promise<unknown>;
-      };
-    };
-  }
-}
-
 export class SupportPage implements Page {
-  private readonly buttonId = "LXXSHTYJPJSVS";
-  private readonly containerId =
-    "paypal-container-LXXSHTYJPJSVS";
-
   render(): string {
     return `
       <main class="donate-page">
@@ -42,19 +26,24 @@ export class SupportPage implements Page {
               <h2>Make a Contribution</h2>
 
               <p class="donate-description">
-                Enter the amount you'd like to contribute.
+                Choose your contribution amount on PayPal.
                 Every contribution, big or small, is appreciated.
               </p>
 
-              <div
-                id="${this.containerId}"
+              <form
                 class="paypal-donate-container"
-                aria-live="polite"
+                action="https://www.paypal.com/ncp/payment/LXXSHTYJPJSVS"
+                method="post"
+                target="_blank"
+                rel="noopener"
               >
-                <p class="donate-loading">
-                  Loading secure donation options...
-                </p>
-              </div>
+                <button class="paypal-donate-button" type="submit">Donate Now</button>
+                <img src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg" alt="Accepted payment methods" />
+                <div class="paypal-donate-brand">
+                  Powered by
+                  <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal" />
+                </div>
+              </form>
 
               <p class="donate-secure-note">
                 Payments are processed securely through PayPal.
@@ -68,51 +57,5 @@ export class SupportPage implements Page {
         </section>
       </main>
     `;
-  }
-
-  mount(): void {
-    const container = document.getElementById(this.containerId);
-
-    if (!container) {
-      console.error("PayPal donation container was not found.");
-      return;
-    }
-
-    const paypal = window.paypal;
-
-    if (!paypal?.HostedButtons) {
-      container.innerHTML = `
-        <p class="donate-error">
-          Donation options are temporarily unavailable.
-          Please refresh the page and try again.
-        </p>
-      `;
-
-      console.error(
-        "PayPal SDK has not loaded or HostedButtons is unavailable."
-      );
-      return;
-    }
-
-    container.innerHTML = "";
-
-    void paypal
-      .HostedButtons({
-        hostedButtonId: this.buttonId,
-      })
-      .render(`#${this.containerId}`)
-      .catch((error: unknown) => {
-        console.error(
-          "Failed to render PayPal Hosted Button:",
-          error
-        );
-
-        container.innerHTML = `
-          <p class="donate-error">
-            We couldn't load the donation options.
-            Please refresh the page and try again.
-          </p>
-        `;
-      });
   }
 }

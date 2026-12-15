@@ -1,4 +1,12 @@
 /* Hero Section */
+.hero.section {
+  padding-block: clamp(32px, 6vw, 64px) 24px;
+}
+
+.hero + .platforms-section.section {
+  padding-top: 24px;
+}
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -37,7 +45,6 @@
   gap: 16px;
   justify-content: center;
   align-items: center;
-  margin-bottom: 56px;
   flex-wrap: wrap;
 }
 .btn-store {
@@ -75,7 +82,7 @@
 /* Mockup Visual */
 .hero-visual {
   max-width: 860px;
-  margin: 0 auto;
+  margin: 56px auto 0;
 }
 
 .home-bible-preview {

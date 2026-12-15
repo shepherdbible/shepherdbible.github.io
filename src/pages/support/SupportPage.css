@@ -75,24 +75,34 @@
 }
 
 .paypal-donate-container {
-  width: 100%;
-  max-width: 340px;
-  min-height: 40px;
-  margin: 0 auto;
-}
-
-.paypal-donate-container > * {
+  display: inline-grid;
+  justify-items: center;
+  gap: 0.5rem;
   max-width: 100%;
 }
 
-.donate-loading,
-.donate-error {
-  font-size: 0.8rem;
-  line-height: 1.4;
+.paypal-donate-container > img {
+  max-width: 100%;
 }
 
-.donate-error {
-  color: var(--theme-red, #800020);
+.paypal-donate-button {
+  border: none;
+  border-radius: 0.25rem;
+  min-height: 2.625rem;
+  padding: 0.5rem 2rem;
+  background-color: #ffd140;
+  color: #000;
+  font: bold 1rem/1.25rem "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.paypal-donate-brand {
+  font-size: 0.75rem;
+}
+
+.paypal-donate-brand img {
+  height: 0.875rem;
+  vertical-align: middle;
 }
 
 .donate-secure-note {

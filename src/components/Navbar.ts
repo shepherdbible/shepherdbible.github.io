@@ -86,7 +86,7 @@ export const Navbar = {
           <a href="/" data-route>Home</a>
 
           <!-- Features -->
-          <div class="nav-dropdown">
+          <div class="nav-dropdown web-tool-hidden">
 
             <button
               class="nav-dropdown-trigger"
@@ -121,7 +121,7 @@ export const Navbar = {
 
           </div>
 
-          <a href="/trivia" data-route>Trivia</a>
+          <a href="/trivia" data-route class="web-tool-hidden">Trivia</a>
 
           <a href="/changelog" data-route>Changelog</a>
 
